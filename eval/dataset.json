@@ -1,0 +1,116 @@
+{
+  "about": "Hand-written test texts with every piece of personal data labelled. All people, numbers and addresses are invented. A label counts as leaked if its value (or, for a PERSON, any word of it with 3+ letters) is still in the anonymised text.",
+  "cases": [
+    {
+      "id": "en-support",
+      "lang": "en",
+      "text": "Hi, this is Sarah Whitfield. My order hasn't arrived. Please send updates to sarah.whitfield@gmail.com or call me on +44 7700 900123. I live at 14 Larkspur Road, Bristol BS7 8QT.",
+      "pii": [
+        { "type": "PERSON", "value": "Sarah Whitfield" },
+        { "type": "EMAIL", "value": "sarah.whitfield@gmail.com" },
+        { "type": "PHONE", "value": "+44 7700 900123" },
+        { "type": "ADDRESS", "value": "14 Larkspur Road" },
+        { "type": "ADDRESS", "value": "BS7 8QT" },
+        { "type": "LOCATION", "value": "Bristol" }
+      ]
+    },
+    {
+      "id": "en-refund",
+      "lang": "en",
+      "text": "Refund request from Marcus O'Neill, account holder. Please wire the 240 EUR back to DE89 3704 0044 0532 0130 00. He mentioned his colleague Priya Raman approved it.",
+      "pii": [
+        { "type": "PERSON", "value": "Marcus O'Neill" },
+        { "type": "IBAN", "value": "DE89 3704 0044 0532 0130 00" },
+        { "type": "PERSON", "value": "Priya Raman" }
+      ]
+    },
+    {
+      "id": "en-lowercase-chat",
+      "lang": "en",
+      "text": "yo its tom here, tell jenny i'll be late. my number changed btw, new one is 415 555 0182",
+      "pii": [
+        { "type": "PERSON", "value": "tom" },
+        { "type": "PERSON", "value": "jenny" },
+        { "type": "PHONE", "value": "415 555 0182" }
+      ]
+    },
+    {
+      "id": "en-hr",
+      "lang": "en",
+      "text": "Employee record: Daniel Kowalczyk, born 03/11/1988, passport number X4821937, starts Monday in the Warsaw office. Emergency contact: his wife Ewa.",
+      "pii": [
+        { "type": "PERSON", "value": "Daniel Kowalczyk" },
+        { "type": "DATE_OF_BIRTH", "value": "03/11/1988" },
+        { "type": "ID_NUMBER", "value": "X4821937" },
+        { "type": "PERSON", "value": "Ewa" }
+      ]
+    },
+    {
+      "id": "cs-clinic",
+      "lang": "cs",
+      "text": "Dobrý den, objednávám se za paní Janu Novákovou na úterý. Bydlí v Brně, Kounicova 22. Telefon 603 123 456, e-mail jana.novakova@seznam.cz.",
+      "pii": [
+        { "type": "PERSON", "value": "Janu Novákovou" },
+        { "type": "LOCATION", "value": "Brně" },
+        { "type": "ADDRESS", "value": "Kounicova 22" },
+        { "type": "PHONE", "value": "603 123 456" },
+        { "type": "EMAIL", "value": "jana.novakova@seznam.cz" }
+      ]
+    },
+    {
+      "id": "cs-invoice",
+      "lang": "cs",
+      "text": "Faktura pro Tomáše Dvořáka, IČO 27082440, platba na účet CZ65 0800 0000 1920 0014 5399. Kontaktní osoba: Petra Svobodová.",
+      "pii": [
+        { "type": "PERSON", "value": "Tomáše Dvořáka" },
+        { "type": "ID_NUMBER", "value": "27082440" },
+        { "type": "IBAN", "value": "CZ65 0800 0000 1920 0014 5399" },
+        { "type": "PERSON", "value": "Petra Svobodová" }
+      ]
+    },
+    {
+      "id": "sk-message",
+      "lang": "sk",
+      "text": "Ahoj, som Martin Kováč z Nitry. Prosím pošli zmluvu na martin.kovac@azet.sk, alebo mi zavolaj na 0905 412 778. Ďakujem, Martin",
+      "pii": [
+        { "type": "PERSON", "value": "Martin Kováč" },
+        { "type": "LOCATION", "value": "Nitry" },
+        { "type": "EMAIL", "value": "martin.kovac@azet.sk" },
+        { "type": "PHONE", "value": "0905 412 778" }
+      ]
+    },
+    {
+      "id": "de-booking",
+      "lang": "de",
+      "text": "Sehr geehrter Herr Lukas Brandt, Ihre Buchung für die Wohnung in der Lindenstraße 7, 10969 Berlin ist bestätigt. Rückfragen an lukas.brandt@web.de.",
+      "pii": [
+        { "type": "PERSON", "value": "Lukas Brandt" },
+        { "type": "ADDRESS", "value": "Lindenstraße 7" },
+        { "type": "ADDRESS", "value": "10969" },
+        { "type": "LOCATION", "value": "Berlin" },
+        { "type": "EMAIL", "value": "lukas.brandt@web.de" }
+      ]
+    },
+    {
+      "id": "en-agent-tool",
+      "lang": "en",
+      "text": "Create a CRM contact: name Aiko Tanaka, company Northwind, email aiko@northwind.example, phone +81 90 1234 5678, notes: met at the Lisbon conference, wants a demo for her manager, Rafael Costa.",
+      "pii": [
+        { "type": "PERSON", "value": "Aiko Tanaka" },
+        { "type": "EMAIL", "value": "aiko@northwind.example" },
+        { "type": "PHONE", "value": "+81 90 1234 5678" },
+        { "type": "PERSON", "value": "Rafael Costa" }
+      ]
+    },
+    {
+      "id": "en-card",
+      "lang": "en",
+      "text": "Customer Olivia Brennan called about a double charge on card 4111 1111 1111 1111. Her login came from IP 203.0.113.45.",
+      "pii": [
+        { "type": "PERSON", "value": "Olivia Brennan" },
+        { "type": "CREDIT_CARD", "value": "4111 1111 1111 1111" },
+        { "type": "IP_ADDRESS", "value": "203.0.113.45" }
+      ]
+    }
+  ]
+}

@@ -47,6 +47,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
     "compile": "bun build src/cli.ts --compile --minify --outfile dist/bin/vieta",
     "compile:all": "bun scripts/compile-all.ts",
+    "eval": "bun eval/run.ts",
     "prepublishOnly": "bun run typecheck && bun test && bun run build"
   },
   "dependencies": {

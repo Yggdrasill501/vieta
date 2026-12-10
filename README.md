@@ -178,6 +178,7 @@ bun install
 bun test            # no network needed; `bun run test:node` runs the same suite on Node
 bun run typecheck
 bun run compile     # single binary in dist/bin/vieta
+bun run eval        # what each detector setup catches: regex only + every local Ollama model
 cd detector-gliner && pip install fastapi pydantic pytest httpx && python -m pytest
 ```
 
