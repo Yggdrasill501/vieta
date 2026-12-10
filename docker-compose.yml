@@ -1,0 +1,35 @@
+# Vieta with the GLiNER detector, all on your machine.
+#   docker compose up
+# Then point your OpenAI client at http://localhost:8787/v1 (see README).
+services:
+  vieta:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      VIETA_DETECTORS: regex,gliner
+      VIETA_GLINER_URL: http://gliner:8001
+      VIETA_UPSTREAM_URL: ${VIETA_UPSTREAM_URL:-https://api.openai.com/v1}
+      VIETA_API_KEY: ${VIETA_API_KEY:-}
+      VIETA_REVEAL_KEY: ${VIETA_REVEAL_KEY:-}
+      # For a local LLM detector as well (Ollama on the host):
+      # VIETA_DETECTORS: regex,gliner,llm
+      # VIETA_LLM_BASE_URL: http://host.docker.internal:11434/v1
+      # VIETA_LLM_MODEL: qwen2.5:7b
+    volumes:
+      - vault:/data
+    depends_on:
+      gliner:
+        condition: service_healthy
+
+  gliner:
+    build: ./detector-gliner
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if b'true' in urllib.request.urlopen('http://localhost:8001/healthz').read() else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  vault:

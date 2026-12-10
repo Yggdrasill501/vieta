@@ -1,0 +1,64 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint GitHub workflow files
+        uses: docker://rhysd/actionlint:1.7.7
+        with:
+          args: -color
+
+  bun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run compile
+      - name: Smoke-test the binary
+        run: |
+          out=$(echo "mail jana@example.com" | VIETA_DB=:memory: dist/bin/vieta anonymize)
+          test "$out" = "mail [[EMAIL_1]]"
+
+  # The npm library must keep working on plain Node.
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: Smoke-test the CLI on Node
+        run: |
+          out=$(echo "mail jana@example.com" | VIETA_DB=:memory: node dist/cli.js anonymize)
+          test "$out" = "mail [[EMAIL_1]]"
+
+  gliner:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: detector-gliner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Tests use a stub model, so torch and GLiNER are not installed here.
+      - run: pip install fastapi pydantic pytest httpx ruff
+      - run: ruff check . && ruff format --check .
+      - run: python -m pytest -q

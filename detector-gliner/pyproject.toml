@@ -1,0 +1,29 @@
+[project]
+name = "vieta-gliner"
+version = "0.1.0"
+description = "GLiNER detector sidecar for Vieta: finds names, places and other personal data on CPU. Keep it inside your trust boundary."
+license = "Apache-2.0"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "gliner>=0.2.21",
+  "protobuf>=5", # the mDeBERTa tokenizer GLiNER loads needs it
+]
+
+[project.scripts]
+vieta-gliner = "vieta_gliner.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.28", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

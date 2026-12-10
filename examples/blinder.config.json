@@ -1,0 +1,16 @@
+{
+  "allowlist": ["Acme Corp", "Acme"],
+  "aliases": {
+    "LOCATION": {
+      "NYC": "New York",
+      "Brně": "Brno",
+      "Praze": "Praha"
+    }
+  },
+  "patterns": [
+    { "type": "EMPLOYEE_ID", "pattern": "EMP-\\d{6}" },
+    { "type": "CZ_BIRTH_NUMBER", "pattern": "\\b\\d{6}/\\d{3,4}\\b" }
+  ],
+  "glinerTypes": ["PERSON", "LOCATION", "ADDRESS", "ORGANIZATION"],
+  "nameTypes": ["PERSON"]
+}

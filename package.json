@@ -1,0 +1,62 @@
+{
+  "name": "vieta",
+  "version": "0.1.0",
+  "description": "Let AI agents work on your data without seeing who it is about. Swaps personal data for stable tokens before any model sees it and puts it back afterwards.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yggdrasill501/vieta.git"
+  },
+  "keywords": [
+    "pii",
+    "anonymization",
+    "pseudonymization",
+    "privacy",
+    "llm",
+    "mcp",
+    "agents",
+    "openai-proxy",
+    "gdpr"
+  ],
+  "engines": {
+    "node": ">=22.13",
+    "bun": ">=1.2"
+  },
+  "bin": {
+    "vieta": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "bun src/cli.ts serve",
+    "test": "bun test",
+    "test:node": "node --import tsx --test 'test/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "compile": "bun build src/cli.ts --compile --minify --outfile dist/bin/vieta",
+    "compile:all": "bun scripts/compile-all.ts",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "bun@1.4.5"
+}
